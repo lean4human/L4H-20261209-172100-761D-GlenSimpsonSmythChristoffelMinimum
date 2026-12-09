@@ -24,6 +24,30 @@
           "value": "肯定的答案将把定长 Lyndon 词的极小化问题归约到 Christoffel 词族。论文定理 8 已给出这族词的因子数公式。"
         }
       },
+      "review": {
+        "boundary_cases": "Length two allows the sole numerator one and the word 01. Lengths zero and one are outside the stated domain. At alphabet size zero there are no words at these lengths, and at size one a nontrivial rotation equals the original word.",
+        "correspondence": {
+          "conclusion": "The chosen Christoffel word has a factor count at most that of every competitor. Its own Lyndon property puts it in the comparison class and makes the inequality a statement of attainment.",
+          "correspondence": "The order of the Lean binders is length, then one numerator, then each finite alphabet and word. The image of valid occurrences in the definition of distinctLyndon implements equality of factors by letter sequence.",
+          "definitions": "The Lyndon rotation test follows pp. 1–2, L(w) is the distinct factor count of p. 8, and the lower mechanical word is the binary representative of the Sturmian Lyndon word of p. 8.",
+          "hypotheses": "The nondegenerate lengths are n ≥ 2. The numerator is strictly between zero and n and coprime to n. Each competitor has length n and satisfies the Lyndon predicate on a finite totally ordered alphabet.",
+          "reviewer": "site-review-KMiVO2JUhC-56Unkpm0DQpuFgcrZivTZQDfX9U7Ry_g",
+          "scope": "This is the final question of Open Problem 1. Section 6 also settles the preceding all-Christoffel assertion with its length-eleven example. Open Problem 2 concerns two expectations for random words.",
+          "source_statement": "Section 6, Open Problem 1, p. 9 asks whether at least one Christoffel word attains the least number of distinct Lyndon factors among all Lyndon words of each given length."
+        },
+        "dependencies": "The frozen target imports Mathlib and uses its list order, finite indexing, finite sets, natural division and coprimality. The pinned TrureTuring module supplies separate later evidence concerning the target's truth value.",
+        "domains": "Natural numbers represent the positive integer lengths and numerators at issue. Every finite totally ordered alphabet has an increasing enumeration by Fin k, which preserves lexicographic order and equality of factors.",
+        "evidence": {
+          "audit_sha256": "2457f9b63508fc726c934cae4774b28ec855041313ea38dec8ad43657c452290",
+          "owner_pull_request": 1,
+          "proposal_sha256": "245cb4f7546f5b7bffef802ebe0681f228e4003475916e9a6812359d3b586723"
+        },
+        "nonvacuity": "For every allowed n, numerator one is admissible and gives a Lyndon word consisting of n − 1 zeros followed by one. Thus there are eligible slopes and genuine competitors at every quantified length.",
+        "preparer": "site-publication-fe63b747480262a62f1e52194b60899a1048d0ce",
+        "reviewer": "site-review-KMiVO2JUhC-56Unkpm0DQpuFgcrZivTZQDfX9U7Ry_g",
+        "source_sha256": "f97812d88ebf1fa5f8db5757f085a09493a9f9e101ba123e32e25c68639cf911",
+        "target_digest": "46cfb9136c41f6cb2daf5ed9159c8df1e7960b241555c47e6612fb370d65e97f"
+      },
       "source": {
         "authors": [
           "Amy Glen",
@@ -36,7 +60,7 @@
         "revision": "fe63b747480262a62f1e52194b60899a1048d0ce",
         "sha256": "f97812d88ebf1fa5f8db5757f085a09493a9f9e101ba123e32e25c68639cf911"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "46cfb9136c41f6cb2daf5ed9159c8df1e7960b241555c47e6612fb370d65e97f"
     }
   }

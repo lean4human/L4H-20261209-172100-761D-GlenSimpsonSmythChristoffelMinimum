@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A Lyndon word is a nonempty word that is strictly lexicographically smaller than each rotation obtained by moving a nonempty proper prefix to the end.",
+      "id": "lyndon-order",
+      "lean_fragment": "w ≠ [] ∧ ∀ u v : List A, u ≠ [] → v ≠ [] → w = u ++ v → w < v ++ u",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A factor is a contiguous subword.",
+      "id": "contiguous-factors",
+      "lean_fragment": "((List.finRange n).map w).drop i |>.take l",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Distinct factors count once each according to their letters, including single letters and the whole word when it is Lyndon.",
+      "id": "distinct-factor-count",
+      "lean_fragment": "((ChristoffelMinimum.lyndonOccurrences w).image\n    fun p => ChristoffelMinimum.factor w p.1 p.2).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the indicated coprime $p,n$, the letter of $c_{p,n}$ at index $0\\le i<n$ is\n$$\n\\left\\lfloor\\frac{(i+1)p}{n}\\right\\rfloor-\\left\\lfloor\\frac{ip}{n}\\right\\rfloor.\n$$",
+      "id": "lower-christoffel-word",
+      "lean_fragment": "  fun i => if ((i : ℕ) + 1) * p / n - (i : ℕ) * p / n = 1 then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every integer $n\\ge 2$ there is an integer $p$ with $0<p<n$ and $\\gcd(p,n)=1$ such that\n$$\nL(c_{p,n}) \\le L(w)\n$$\nfor every length-$n$ Lyndon word $w$ over any finite totally ordered alphabet?",
+      "id": "minimum-attainment",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n → ∃ p : ℕ, 0 < p ∧ p < n ∧ Nat.Coprime p n ∧\n    ∀ (k : ℕ) (w : Fin n → Fin k), ChristoffelMinimum.IsLyndon (List.ofFn w) →\n      ChristoffelMinimum.distinctLyndon (ChristoffelMinimum.christoffel p n) ≤\n        ChristoffelMinimum.distinctLyndon w",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fe63b747480262a62f1e52194b60899a1048d0ce",
+  "reading": {
+    "en": {
+      "contribution": "The target quantifies over length, an admissible lower Christoffel word and every Lyndon competitor over a finite ordered alphabet. It counts different factor words by their letter sequences.",
+      "credit": "Amy Glen, Jamie Simpson and W. F. Smyth posed Open Problem 1 in Counting Lyndon Factors, arXiv:1701.00928v1, Section 6, p. 9. Section 5 credits K. Saari for the lower bound and Fibonacci equality case. The pinned TrureTuring declaration supplies the later formal disproof.",
+      "motivation": "Theorem 8 counts distinct Lyndon factors in each Christoffel word. The authors ask whether searching that family suffices to find a minimum for every length.",
+      "statement": "For a finite word $w$, let $L(w)$ be the number of distinct Lyndon factors of $w$. Write $c_{p,n}$ for the lower Christoffel word of slope $p/n$ over $\\{0,1\\}$ with $0<1$.\n\nIs it true that for every integer $n\\ge 2$ there is an integer $p$ with $0<p<n$ and $\\gcd(p,n)=1$ such that\n$$\nL(c_{p,n}) \\le L(w)\n$$\nfor every length-$n$ Lyndon word $w$ over any finite totally ordered alphabet?",
+      "title": "Glen–Simpson–Smyth Open Problem 1 on Christoffel attainment of the Lyndon-factor minimum"
+    },
+    "zh": {
+      "contribution": "Lean 对每个长度选择一个合格的下 Christoffel 词，再与任意有限全序字母表上的同长度 Lyndon 词比较。计数按因子的字母序列去重。",
+      "credit": "Amy Glen、Jamie Simpson 与 W. F. Smyth 在《Counting Lyndon Factors》arXiv:1701.00928v1 第 6 节第 9 页提出开放问题 1。第 5 节把下界及 Fibonacci 长度的取等情形归功于 K. Saari。固定版本的 TrureTuring 声明给出后来的形式化否证。",
+      "motivation": "论文定理 8 给出每个 Christoffel 词的互异 Lyndon 因子数。作者追问，逐长度在这个词族内搜索，是否总能达到所有 Lyndon 词中的最小值。",
+      "statement": "对有限词 $w$，记 $L(w)$ 为 $w$ 中互异 Lyndon 因子的个数。记 $c_{p,n}$ 为字母表 $\\{0,1\\}$（$0<1$）上斜率为 $p/n$ 的下 Christoffel 词。\n\n是否对每个整数 $n\\ge 2$，都存在一个满足 $0<p<n$ 且 $\\gcd(p,n)=1$ 的整数 $p$，使得任意有限全序字母表上每个长度为 $n$ 的 Lyndon 词 $w$ 都满足\n$$\nL(c_{p,n}) \\le L(w)?\n$$",
+      "title": "Glen–Simpson–Smyth 开放问题 1：Christoffel 词能否达到互异 Lyndon 因子数的最小值"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-172100-761D-GlenSimpsonSmythChristoffelMinimum",
+  "review_scope": {
+    "boundary_cases": "Length two allows the sole numerator one and the word 01. Lengths zero and one are outside the stated domain. At alphabet size zero there are no words at these lengths, and at size one a nontrivial rotation equals the original word.",
+    "correspondence": {
+      "conclusion": "The chosen Christoffel word has a factor count at most that of every competitor. Its own Lyndon property puts it in the comparison class and makes the inequality a statement of attainment.",
+      "correspondence": "The order of the Lean binders is length, then one numerator, then each finite alphabet and word. The image of valid occurrences in the definition of distinctLyndon implements equality of factors by letter sequence.",
+      "definitions": "The Lyndon rotation test follows pp. 1–2, L(w) is the distinct factor count of p. 8, and the lower mechanical word is the binary representative of the Sturmian Lyndon word of p. 8.",
+      "hypotheses": "The nondegenerate lengths are n ≥ 2. The numerator is strictly between zero and n and coprime to n. Each competitor has length n and satisfies the Lyndon predicate on a finite totally ordered alphabet.",
+      "reviewer": "site-review-KMiVO2JUhC-56Unkpm0DQpuFgcrZivTZQDfX9U7Ry_g",
+      "scope": "This is the final question of Open Problem 1. Section 6 also settles the preceding all-Christoffel assertion with its length-eleven example. Open Problem 2 concerns two expectations for random words.",
+      "source_statement": "Section 6, Open Problem 1, p. 9 asks whether at least one Christoffel word attains the least number of distinct Lyndon factors among all Lyndon words of each given length."
+    },
+    "dependencies": "The frozen target imports Mathlib and uses its list order, finite indexing, finite sets, natural division and coprimality. The pinned TrureTuring module supplies separate later evidence concerning the target's truth value.",
+    "domains": "Natural numbers represent the positive integer lengths and numerators at issue. Every finite totally ordered alphabet has an increasing enumeration by Fin k, which preserves lexicographic order and equality of factors.",
+    "nonvacuity": "For every allowed n, numerator one is admissible and gives a Lyndon word consisting of n − 1 zeros followed by one. Thus there are eligible slopes and genuine competitors at every quantified length.",
+    "preparer": "site-publication-fe63b747480262a62f1e52194b60899a1048d0ce",
+    "reviewer": "site-review-KMiVO2JUhC-56Unkpm0DQpuFgcrZivTZQDfX9U7Ry_g",
+    "source_sha256": "f97812d88ebf1fa5f8db5757f085a09493a9f9e101ba123e32e25c68639cf911",
+    "target_digest": "46cfb9136c41f6cb2daf5ed9159c8df1e7960b241555c47e6612fb370d65e97f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Amy Glen",
+      "Jamie Simpson",
+      "W. F. Smyth"
+    ],
+    "locator": "§6, Open Problem 1, p. 9, final question on minimum attainment.",
+    "path": "README.md",
+    "prior_credit": "Glen, Simpson, and Smyth pose the minimum-attainment question in §6. In §5 they credit K. Saari with a lower bound and an equality case at Fibonacci lengths. The TrureTuring reference gives the later formal refutation of Open Problem 1.",
+    "revision": "fe63b747480262a62f1e52194b60899a1048d0ce",
+    "sha256": "f97812d88ebf1fa5f8db5757f085a09493a9f9e101ba123e32e25c68639cf911"
+  },
+  "source_digest": "f97812d88ebf1fa5f8db5757f085a09493a9f9e101ba123e32e25c68639cf911",
+  "sources": {
+    "README.md": {
+      "sha256": "f97812d88ebf1fa5f8db5757f085a09493a9f9e101ba123e32e25c68639cf911"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.MonoidAlgebra.Support\nimport Mathlib.LinearAlgebra.LinearIndependent.Defs\n\n/-- A nonempty word strictly smaller than each of its nontrivial rotations. -/\ndef ChristoffelMinimum.IsLyndon {A : Type*} [LinearOrder A] (w : List A) : Prop :=\n  w ≠ [] ∧ ∀ u v : List A, u ≠ [] → v ≠ [] → w = u ++ v → w < v ++ u\n\n/-- Drop `i` letters and take at most `l` letters of `w`. -/\ndef ChristoffelMinimum.factor {σ n : ℕ} (w : Fin n → Fin σ) (i l : ℕ) : List (Fin σ) :=\n  ((List.finRange n).map w).drop i |>.take l\n\n/-- Occurrences `(i, l)` of nonempty Lyndon factors of `w`. -/\nnoncomputable def ChristoffelMinimum.lyndonOccurrences {σ n : ℕ}\n    (w : Fin n → Fin σ) : Finset (ℕ × ℕ) := by\n  classical\n  exact ((Finset.range n ×ˢ Finset.range (n + 1)).filter fun p =>\n    1 ≤ p.2 ∧ p.1 + p.2 ≤ n ∧\n      ChristoffelMinimum.IsLyndon (ChristoffelMinimum.factor w p.1 p.2))\n\n/-- The number of distinct Lyndon factors of `w`. -/\nnoncomputable def ChristoffelMinimum.distinctLyndon {σ n : ℕ} (w : Fin n → Fin σ) : ℕ := by\n  classical\n  exact ((ChristoffelMinimum.lyndonOccurrences w).image\n    fun p => ChristoffelMinimum.factor w p.1 p.2).card\n\n/-- The lower Christoffel word of slope `p/n` for `0 < p < n` and `p` coprime to `n`. -/\ndef ChristoffelMinimum.christoffel (p n : ℕ) : Fin n → Fin 2 :=\n  fun i => if ((i : ℕ) + 1) * p / n - (i : ℕ) * p / n = 1 then 1 else 0\n\n/-- Glen–Simpson–Smyth, *Counting Lyndon Factors*, Open Problem 1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n → ∃ p : ℕ, 0 < p ∧ p < n ∧ Nat.Coprime p n ∧\n    ∀ (k : ℕ) (w : Fin n → Fin k), ChristoffelMinimum.IsLyndon (List.ofFn w) →\n      ChristoffelMinimum.distinctLyndon (ChristoffelMinimum.christoffel p n) ≤\n        ChristoffelMinimum.distinctLyndon w\n",
+    "state": "preparing",
+    "target_digest": "46cfb9136c41f6cb2daf5ed9159c8df1e7960b241555c47e6612fb370d65e97f"
+  },
+  "target_id": "proposition"
+}
