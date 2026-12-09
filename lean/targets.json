@@ -9,5 +9,35 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-172100-761D-GlenSimpsonSmythChristoffelMinimum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a finite word $w$, let $L(w)$ be the number of distinct Lyndon factors of $w$. Write $c_{p,n}$ for the lower Christoffel word of slope $p/n$ over $\\{0,1\\}$ with $0<1$.\n\nIs it true that for every integer $n\\ge 2$ there is an integer $p$ with $0<p<n$ and $\\gcd(p,n)=1$ such that\n$$\nL(c_{p,n}) \\le L(w)\n$$\nfor every length-$n$ Lyndon word $w$ over any finite totally ordered alphabet?",
+          "title": "Glen–Simpson–Smyth Open Problem 1 on Christoffel attainment of the Lyndon-factor minimum",
+          "value": "An affirmative answer would reduce minimization over all Lyndon words of a given length to the Christoffel family, whose factor counts are given in Theorem 8."
+        },
+        "zh": {
+          "statement": "对有限词 $w$，记 $L(w)$ 为 $w$ 中互异 Lyndon 因子的个数。记 $c_{p,n}$ 为字母表 $\\{0,1\\}$（$0<1$）上斜率为 $p/n$ 的下 Christoffel 词。\n\n是否对每个整数 $n\\ge 2$，都存在一个满足 $0<p<n$ 且 $\\gcd(p,n)=1$ 的整数 $p$，使得任意有限全序字母表上每个长度为 $n$ 的 Lyndon 词 $w$ 都满足\n$$\nL(c_{p,n}) \\le L(w)?\n$$",
+          "title": "Glen–Simpson–Smyth 开放问题 1：Christoffel 词能否达到互异 Lyndon 因子数的最小值",
+          "value": "肯定的答案将把定长 Lyndon 词的极小化问题归约到 Christoffel 词族。论文定理 8 已给出这族词的因子数公式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Amy Glen",
+          "Jamie Simpson",
+          "W. F. Smyth"
+        ],
+        "locator": "§6, Open Problem 1, p. 9, final question on minimum attainment.",
+        "path": "README.md",
+        "prior_credit": "Glen, Simpson, and Smyth pose the minimum-attainment question in §6. In §5 they credit K. Saari with a lower bound and an equality case at Fibonacci lengths. The TrureTuring reference gives the later formal refutation of Open Problem 1.",
+        "revision": "fe63b747480262a62f1e52194b60899a1048d0ce",
+        "sha256": "f97812d88ebf1fa5f8db5757f085a09493a9f9e101ba123e32e25c68639cf911"
+      },
+      "state": "preparing",
+      "target_digest": "46cfb9136c41f6cb2daf5ed9159c8df1e7960b241555c47e6612fb370d65e97f"
+    }
+  }
 }
